@@ -2,6 +2,7 @@ using Application.Companies;
 using FluentValidation.AspNetCore;
 using MediatR;
 using API.Middleware;
+using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -47,7 +48,7 @@ namespace API
                 }
             );
             services.AddCors(opt=>{
-                opt.AddPolicy("CrosPolicy", policy=>{
+                opt.AddPolicy("CorsPolicy", policy=>{
                     policy.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:3000");
                 });
             });
@@ -55,7 +56,7 @@ namespace API
             services.AddAutoMapper(typeof(List.Handler));
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "API", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "TicketAPI", Version = "v1" });
             });
             var builder=services.AddIdentityCore<AppUser>();
             var identityBuilder=new IdentityBuilder(builder.UserType, builder.Services);
@@ -73,7 +74,12 @@ namespace API
             });
             services.AddTransient<IAuthorizationHandler,IsHostRequirementHandler>();
             
-            var key=new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Configuration["TokenKey"]));
+            var tokenKey = Configuration["TokenKey"];
+            if (string.IsNullOrWhiteSpace(tokenKey) || Encoding.UTF8.GetByteCount(tokenKey) < 64)
+            {
+                throw new InvalidOperationException("The TokenKey configuration value must contain at least 64 UTF-8 bytes.");
+            }
+            var key=new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenKey));
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(Opt=>
             {
                 Opt.TokenValidationParameters=new TokenValidationParameters

@@ -8,15 +8,16 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    [AllowAnonymous]
     public class RoleController:BaseController
     {
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<AppRole>>> List()
         {
             return await Mediator.Send(new List.Query());
         }
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<AppRole>> Details(string id)
         {
             return await Mediator.Send(new Details.Query{Id=id});

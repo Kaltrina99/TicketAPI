@@ -40,9 +40,9 @@ namespace API.Middleware
                     errors=re.Errors;
                     context.Response.StatusCode=(int)re.Code;
                     break;
-                case Exception e:
+                case Exception:
                     logger.LogError(ex, "SERVER ERROR");
-                    errors=string.IsNullOrWhiteSpace(e.Message)? "Error":e.Message;
+                    errors="An unexpected error occurred.";
                     context.Response.StatusCode=(int)HttpStatusCode.InternalServerError;
                     break;
             }

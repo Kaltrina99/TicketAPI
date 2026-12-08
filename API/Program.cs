@@ -1,7 +1,6 @@
 using System;
-using Domain;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -12,7 +11,7 @@ namespace API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var host=CreateHostBuilder(args).Build();
 
@@ -20,16 +19,16 @@ namespace API
                 var services=scope.ServiceProvider;
                 try{
                     var context=services.GetRequiredService<ticketContext>();
-                    var userManager=services.GetRequiredService<UserManager<AppUser>>();
-                    context.Database.Migrate();
-                    Seed.SeedData(context,userManager).Wait();
+                    await context.Database.MigrateAsync();
+                    await Seed.SeedData(context);
                 }
                 catch(Exception ex){
                     var logger=services.GetRequiredService<ILogger<Program>>();
-                    logger.LogError(ex,"AnError occured during migration");
+                    logger.LogError(ex,"An error occurred during database migration or seeding");
+                    throw;
                 }
             }
-            host.Run();
+            await host.RunAsync();
         }
 
         public static IHostBuilder CreateHostBuilder(string[] args) =>

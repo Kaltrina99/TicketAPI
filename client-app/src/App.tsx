@@ -1,25 +1,37 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
+    <main className="App">
+      <header className="site-header">
+        <a className="brand" href="/" aria-label="TicketAPI home">
+          <span className="brand-mark" aria-hidden="true">T</span>
+          <span>TicketAPI</span>
+        </a>
+        <span className="header-label">Support operations</span>
+      </header>
+      <section className="hero" aria-labelledby="hero-title">
+        <p className="eyebrow">Support, organized</p>
+        <h1 id="hero-title">A clearer way to manage support work.</h1>
+        <p className="hero-copy">
+          TicketAPI brings ticket workflows, teams, and updates together behind
+          one straightforward service.
         </p>
         <a
-          className="App-link"
-          href="https://reactjs.org"
+          className="primary-link"
+          href="http://localhost:5000/swagger"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Learn React
+          Explore the API <span aria-hidden="true">&rarr;</span>
         </a>
-      </header>
-    </div>
+      </section>
+      <footer className="site-footer">
+        <span>TicketAPI</span>
+        <span>Support workflows, made simpler.</span>
+      </footer>
+    </main>
   );
 }
 
