@@ -9,10 +9,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    [AllowAnonymous]
     public class TicketsController:BaseController
     {
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<TicketDto>>> List()
         {
             return await Mediator.Send(new List.Query());

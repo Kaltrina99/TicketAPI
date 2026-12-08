@@ -9,16 +9,17 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-     [AllowAnonymous]
     public class TagsController:BaseController
     {
          [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<Tag>>> List()
         {
             return await Mediator.Send(new List.Query());
         }   
 
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Tag>> Details(Guid id)
         {
             return await Mediator.Send(new Details.Query{Id=id});

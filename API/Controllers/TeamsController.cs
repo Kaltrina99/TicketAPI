@@ -9,16 +9,17 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    [AllowAnonymous]
     public class TeamsController:BaseController
     {
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<Team>>> List()
         {
             return await Mediator.Send(new List.Query());
         }   
 
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<Team>> Details(Guid id)
         {
             return await Mediator.Send(new Details.Query{Id=id});
